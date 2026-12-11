@@ -1,0 +1,23 @@
+# 비밀정보
+secrets/
+.env
+.env.*
+*.pem
+*.key
+*.tfstate
+*.tfstate.*
+.terraform/
+*.tfvars
+ansible/inventory/group_vars/*vault*
+.vault_pass*
+
+# 기타
+__pycache__/
+*.log
+.DS_Store
+Thumbs.db
+
+# 로컬 설정 및 인증정보
+!.env.example
+*.retry
+crash.log
