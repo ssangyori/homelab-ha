@@ -1,8 +1,0 @@
-digraph G { graph [bgcolor="white", pad="0.35", nodesep="0.30", ranksep="0.50", fontname="NanumGothic", labelloc=t, fontsize=23, splines=polyline]; node [shape=box, style="rounded,filled", fillcolor="#eef4fa", color="#7892ad", fontname="NanumGothic", fontsize=13, margin="0.17,0.12"]; edge [color="#526d87", fontname="NanumGothic", fontsize=10, arrowsize=.7];label="Homelab HA | v3 선택 확장 (설계) · 192.168.35.0/24";
-git [label="Git 저장소\nManifest / 설정"]; argo [label="Argo CD\n선택 배포 자동화"]; git -> argo [style=dashed];
-subgraph cluster_a {label="MiniPC";style=rounded;color="#81b6ac"; server [label="k3s-server · .61\nControl Plane / 4GB"]; agent1 [label="k3s-agent-01 · .62\nWorker / 2GB"]; }
-subgraph cluster_b {label="Desktop";style=rounded;color="#91a9cd"; agent2 [label="k3s-agent-02 · .63\nWorker / 2GB"]; }
-argo -> server [style=dashed]; server -> agent1; server -> agent2; {rank=same;agent1;agent2}
-app [label="Deployment / Service / Ingress\nPod 장애 복구 및 롤링 업데이트",fillcolor="#e5f4e7"]; agent1 -> app; agent2 -> app;
-v2 [label="v2 인프라 유지\n독립 실습 환경",fillcolor="#e8edf2"]; app -> v2 [style=dotted,arrowhead=none];
-note [shape=plaintext,label="Control Plane 단일 구성 · 물리 호스트 HA 검증 대상 아님\n6주 필수 일정 완료 후 선택 진행"]; v2 -> note [style=invis]; }
